@@ -121,15 +121,15 @@ def buscar_partidos_listos(fecha_str):
 fecha_analisis = st.date_input("Selecciona la fecha de los partidos", datetime.now()).strftime("%Y-%m-%d")
 
 if st.button("Buscar y Analizar Partidos Confirmados") and API_KEY:
- with st.spinner("Conectando a la API y analizando alineaciones..."):
- listos = buscar_partidos_listos(fecha_analisis)
- if not listos:
- st.info("No hay partidos con alineaciones confirmadas para hoy todavía.")
- else:
- for p in listos:
- gf_loc, gc_loc = obtener_ultimos_5(p["local_id"], p["temporada"])
- gf_vis, gc_vis = obtener_ultimos_5(p["vis_id"], p["temporada"])
- h2h = obtener_h2h(p["local_id"], p["vis_id"])
+  with st.spinner("Conectando a la API y analizando alineaciones..."):
+  listos = buscar_partidos_listos(fecha_analisis)
+  if not listos:
+  st.info("No hay partidos con alineaciones confirmadas para hoy todavía.")
+  else:
+  for p in listos:
+  gf_loc, gc_loc = obtener_ultimos_5(p["local_id"], p["temporada"])
+  gf_vis, gc_vis = obtener_ultimos_5(p["vis_id"], p["temporada"])
+  h2h = obtener_h2h(p["local_id"], p["vis_id"])
 
  urg_loc, nota_loc = obtener_urgencia_tabla(p["liga_id"], p["temporada"], p["local_id"])
  urg_vis, nota_vis = obtener_urgencia_tabla(p["liga_id"], p["temporada"], p["vis_id"])

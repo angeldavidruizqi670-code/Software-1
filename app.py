@@ -101,19 +101,19 @@ def buscar_partidos_listos(fecha_str):
  if resp.status_code != 200: return []
  partidos = resp.json().get("response", [])
  seleccionados = []
- for p in partidos:
- fid = p["fixture"]["id"]
- ok_lineup, lineups = tiene_alineacion_confirmada(fid)
- if ok_lineup:
- seleccionados.append({
- "fixture_id": fid, "liga": p["league"]["name"], "liga_id": p["league"]["id"],
- "temporada": p["league"]["season"], "hora_utc": p["fixture"]["date"],
- "local_id": p["teams"]["home"]["id"], "local": p["teams"]["home"]["name"],
- "vis_id": p["teams"]["away"]["id"], "visitante": p["teams"]["away"]["name"],
- "lineups": lineups
- })
- if len(seleccionados) >= MAX_PARTIDOS: break
- return seleccionados
+  for p in partidos:
+   fid = p["fixture"]["id"]
+   ok_lineup, lineups = tiene_alineacion_confirmada(fid)
+   if ok_lineup:
+   seleccionados.append({
+   "fixture_id": fid, "liga": p["league"]["name"], "liga_id": p["league"]["id"],
+   "temporada": p["league"]["season"], "hora_utc": p["fixture"]["date"],
+   "local_id": p["teams"]["home"]["id"], "local": p["teams"]["home"]["name"],
+   "vis_id": p["teams"]["away"]["id"], "visitante": p["teams"]["away"]["name"],
+   "lineups": lineups
+   })
+   if len(seleccionados) >= MAX_PARTIDOS: break
+   return seleccionados
 
 
 #INTERFAZ Y EJECUCIÓN

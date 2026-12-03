@@ -24,7 +24,7 @@ def headers():
 
 def poisson_prob(promedio, k):
   if promedio <= 0: return 0.0
-    return (promedio ** k) * math.exp(-promedio) / math.factorial(k)
+ return (promedio ** k) * math.exp(-promedio) / math.factorial(k)
 
 def prob_over(promedio, linea):
 limite = math.floor(linea)

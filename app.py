@@ -20,16 +20,16 @@ if not API_KEY:
     st.warning("Por favor, ingresa tu API Key en la barra lateral para comenzar.")
 
 def headers():
-return {"x-apisports-key": API_KEY}
+    return {"x-apisports-key": API_KEY}
 
 def poisson_prob(promedio, k):
 if promedio <= 0: return 0.0
-return (promedio ** k) * math.exp(-promedio) / math.factorial(k)
+    return (promedio ** k) * math.exp(-promedio) / math.factorial(k)
 
 def prob_over(promedio, linea):
 limite = math.floor(linea)
 acum_bajo = sum(poisson_prob(promedio, k) for k in range(0, limite + 1))
-return max(0.0, min(1.0, 1.0 - acum_bajo)) * 100
+    return max(0.0, min(1.0, 1.0 - acum_bajo)) * 100
 
 def obtener_urgencia_tabla(league_id, season, team_id):
 url = f"{BASE_URL}/standings?league={league_id}&season={season}"

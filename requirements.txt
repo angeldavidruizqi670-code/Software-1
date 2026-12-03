@@ -1,2 +1,2 @@
-streamlyt
-plotyly
+streamlit
+plotly

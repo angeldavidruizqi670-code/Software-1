@@ -75,17 +75,17 @@ def obtener_h2h(local_id, vis_id):
  if not juegos: return {"v_loc": 1, "emp": 2, "v_vis": 1, "prom_goles": 2.4}
  v_loc = emp = v_vis = goles_totales = 0
  for j in juegos:
- gh = j["goals"]["home"] or 0
- ga = j["goals"]["away"] or 0
- goles_totales += gh + ga
- if gh > ga:
- if j["teams"]["home"]["id"] == local_id: v_loc += 1
- else: v_vis += 1
- elif ga > gh:
- if j["teams"]["away"]["id"] == vis_id: v_vis += 1
- else: v_loc += 1
- else: emp += 1
- return {"v_loc": v_loc, "emp": emp, "v_vis": v_vis, "prom_goles": goles_totales / len(juegos)}
+  gh = j["goals"]["home"] or 0
+  ga = j["goals"]["away"] or 0
+  goles_totales += gh + ga
+  if gh > ga:
+  if j["teams"]["home"]["id"] == local_id: v_loc += 1
+  else: v_vis += 1
+  elif ga > gh:
+  if j["teams"]["away"]["id"] == vis_id: v_vis += 1
+  else: v_loc += 1
+  else: emp += 1
+  return {"v_loc": v_loc, "emp": emp, "v_vis": v_vis, "prom_goles": goles_totales / len(juegos)}
 
 def tiene_alineacion_confirmada(fixture_id):
 url = f"{BASE_URL}/fixtures/lineups?fixture={fixture_id}"

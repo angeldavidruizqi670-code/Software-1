@@ -125,30 +125,30 @@ if st.button("Buscar y Analizar Partidos Confirmados") and API_KEY:
    listos = buscar_partidos_listos(fecha_analisis)
    if not listos:
     st.info("No hay partidos con alineaciones confirmadas para hoy todavía.")
-   else:
-   for p in listos:
-   gf_loc, gc_loc = obtener_ultimos_5(p["local_id"], p["temporada"])
-   gf_vis, gc_vis = obtener_ultimos_5(p["vis_id"], p["temporada"])
-   h2h = obtener_h2h(p["local_id"], p["vis_id"])
+    else:
+    for p in listos:
+    gf_loc, gc_loc = obtener_ultimos_5(p["local_id"], p["temporada"])
+    gf_vis, gc_vis = obtener_ultimos_5(p["vis_id"], p["temporada"])
+    h2h = obtener_h2h(p["local_id"], p["vis_id"])
 
-   urg_loc, nota_loc = obtener_urgencia_tabla(p["liga_id"], p["temporada"], p["local_id"])
-   urg_vis, nota_vis = obtener_urgencia_tabla(p["liga_id"], p["temporada"], p["vis_id"])
+    urg_loc, nota_loc = obtener_urgencia_tabla(p["liga_id"], p["temporada"], p["local_id"])
+    urg_vis, nota_vis = obtener_urgencia_tabla(p["liga_id"], p["temporada"], p["vis_id"])
 
-   exp_loc = ((sum(gf_loc)/5 + sum(gc_vis)/5) / 2) * urg_loc
-   exp_vis = ((sum(gf_vis)/5 + sum(gc_loc)/5) / 2) * urg_vis
+    exp_loc = ((sum(gf_loc)/5 + sum(gc_vis)/5) / 2) * urg_loc
+    exp_vis = ((sum(gf_vis)/5 + sum(gc_loc)/5) / 2) * urg_vis
 
-   goles_esp = (exp_loc + exp_vis) * 0.75 + h2h["prom_goles"] * 0.25
-   corners_esp = max(7.5, goles_esp * 3.65)
-   tarjetas_esp = 4.3 * ((urg_loc + urg_vis)/2)
-   tarjetas_1t_esp = tarjetas_esp * 0.46
+    goles_esp = (exp_loc + exp_vis) * 0.75 + h2h["prom_goles"] * 0.25
+    corners_esp = max(7.5, goles_esp * 3.65)
+    tarjetas_esp = 4.3 * ((urg_loc + urg_vis)/2)
+    tarjetas_1t_esp = tarjetas_esp * 0.46
 
-   f_loc = exp_loc * 1.12 + h2h["v_loc"] * 0.15
-   f_vis = exp_vis * 1.00 + h2h["v_vis"] * 0.15
-   f_emp = 0.65
-   tot = f_loc + f_vis + f_emp
-   p_loc, p_emp, p_vis = (f_loc/tot)*100, (f_emp/tot)*100, (f_vis/tot)*100
+    f_loc = exp_loc * 1.12 + h2h["v_loc"] * 0.15
+    f_vis = exp_vis * 1.00 + h2h["v_vis"] * 0.15
+    f_emp = 0.65
+    tot = f_loc + f_vis + f_emp
+    p_loc, p_emp, p_vis = (f_loc/tot)*100, (f_emp/tot)*100, (f_vis/tot)*100
 
-   consistencia_o15 = (sum(1 for x, y in zip(gf_loc, gc_loc) if (x+y) >= 2) / 5) * 100
+    consistencia_o15 = (sum(1 for x, y in zip(gf_loc, gc_loc) if (x+y) >= 2) / 5) * 100
    prob_o15 = (prob_over(goles_esp, 1.5) * 0.7) + (consistencia_o15 * 0.3)
 
    candidatos = [

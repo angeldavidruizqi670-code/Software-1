@@ -92,7 +92,7 @@ def tiene_alineacion_confirmada(fixture_id):
  if resp.status_code != 200: return False, []
  lineups = resp.json().get("response", [])
  if len(lineups) >= 2 and all(len(eq.get("startXI", [])) >= 10 for eq in lineups[:2]):
- return True, lineups[:2]
+  return True, lineups[:2]  
  return False, []
 
 def buscar_partidos_listos(fecha_str):

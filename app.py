@@ -27,9 +27,9 @@ def poisson_prob(promedio, k):
   return (promedio ** k) * math.exp(-promedio) / math.factorial(k)
 
 def prob_over(promedio, linea):
-limite = math.floor(linea)
-acum_bajo = sum(poisson_prob(promedio, k) for k in range(0, limite + 1))
-    return max(0.0, min(1.0, 1.0 - acum_bajo)) * 100
+  limite = math.floor(linea)
+  acum_bajo = sum(poisson_prob(promedio, k) for k in range(0, limite + 1))
+  return max(0.0, min(1.0, 1.0 - acum_bajo)) * 100
 
 def obtener_urgencia_tabla(league_id, season, team_id):
 url = f"{BASE_URL}/standings?league={league_id}&season={season}"

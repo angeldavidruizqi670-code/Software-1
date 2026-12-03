@@ -125,7 +125,7 @@ if st.button("Buscar y Analizar Partidos Confirmados") and API_KEY:
    listos = buscar_partidos_listos(fecha_analisis)
    if not listos:
     st.info("No hay partidos con alineaciones confirmadas para hoy todavía.")
-    else:
+   else:
     for p in listos:
     gf_loc, gc_loc = obtener_ultimos_5(p["local_id"], p["temporada"])
     gf_vis, gc_vis = obtener_ultimos_5(p["vis_id"], p["temporada"])

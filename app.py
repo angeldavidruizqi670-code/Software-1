@@ -169,8 +169,8 @@ if st.button("Buscar y Analizar Partidos Confirmados") and API_KEY:
       st.write(f"Tendencia 1X2: Local: {p_loc:.1f}% | Empate: {p_emp:.1f}% | Visitante: {p_vis:.1f}%")
 
      if picks_altos:
-     st.success("🎯 Mercados que superan el filtro de eficacia:")
-     for nom, prob in picks_altos:
-     st.metric(label=nom, value=f"{prob:.1f}%")
+      st.success("🎯 Mercados que superan el filtro de eficacia:")
+      for nom, prob in picks_altos:
+      st.metric(label=nom, value=f"{prob:.1f}%")
      else:
-     st.info("Ningún mercado superó el umbral estricto configurado.")
+      st.info("Ningún mercado superó el umbral estricto configurado.")

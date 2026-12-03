@@ -1,5 +1,5 @@
 import streamlit as st
-import plotli.express as px
+import plotly.express as px
 import requests
 import math
 from datetime import datetime

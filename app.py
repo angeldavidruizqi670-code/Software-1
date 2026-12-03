@@ -41,18 +41,18 @@ def obtener_urgencia_tabla(league_id, season, team_id):
  for grupo in grupos:
   total_equipos = len(grupo)
   for fila in grupo:
-  if fila.get("team", {}).get("id") == team_id:
-  pos = fila.get("rank", total_equipos // 2)
-  pts = fila.get("points", 0)
-  jugados = fila.get("all", {}).get("played", 1)
-  prom_pts = pts / max(1, jugados)
-  if pos <= 4 or pos >= max(1, total_equipos - 3):
-  return 1.15, f"Pos #{pos} ({pts} pts) - Alta urgencia"
-  elif prom_pts < 1.1:
-  return 1.10, f"Pos #{pos} ({pts} pts) - Presión por sumar"
-  else:
-  return 1.0, f"Pos #{pos} ({pts} pts) - Ritmo normal"
-  return 1.0, "No encontrado"
+   if fila.get("team", {}).get("id") == team_id:
+   pos = fila.get("rank", total_equipos // 2)
+   pts = fila.get("points", 0)
+   jugados = fila.get("all", {}).get("played", 1)
+   prom_pts = pts / max(1, jugados)
+   if pos <= 4 or pos >= max(1, total_equipos - 3):
+   return 1.15, f"Pos #{pos} ({pts} pts) - Alta urgencia"
+   elif prom_pts < 1.1:
+   return 1.10, f"Pos #{pos} ({pts} pts) - Presión por sumar"
+   else:
+   return 1.0, f"Pos #{pos} ({pts} pts) - Ritmo normal"
+   return 1.0, "No encontrado"
 
 def obtener_ultimos_5(team_id, season):
  url = f"{BASE_URL}/fixtures?team={team_id}&season={season}&status=FT&last=5"

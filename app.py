@@ -161,7 +161,7 @@ if st.button("Buscar y Analizar Partidos Confirmados") and API_KEY:
      (f"Gana {p['visitante']} o Empate (X2)", p_vis + p_emp)
      ]
      mercados = [m[0]for m in picks_altos]   
-     valores = [m[1] for m in picks_altos]
+     valores = [m[1]for m in picks_altos]
      fig = px.var(mercados,valores)
      st.plotly_chart(fig)
      picks_altos = [m for m in candidatos if m[1] >= UMBRAL_PROB]

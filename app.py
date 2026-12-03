@@ -1,4 +1,5 @@
 import streamlit as st
+import plotliy.express as px
 import requests
 import math
 from datetime import datetime
@@ -159,6 +160,10 @@ if st.button("Buscar y Analizar Partidos Confirmados") and API_KEY:
      (f"Gana {p['local']} o Empate (1X)", p_loc + p_emp),
      (f"Gana {p['visitante']} o Empate (X2)", p_vis + p_emp)
      ]
+     mercados = m[0]for in piks_altos]   
+     valores = [m1] for in piks_altos]
+     fig = px.vear(mercados,valores)
+     st.plotly_chart(fig)
      picks_altos = [m for m in candidatos if m[1] >= UMBRAL_PROB]
      picks_altos.sort(key=lambda x: x[1], reverse=True)
 

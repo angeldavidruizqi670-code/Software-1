@@ -105,6 +105,7 @@ def buscar_partidos_listos(fecha_str):
    fid = p["fixture"]["id"]
    ok_lineup, lineups = tiene_alineacion_confirmada(fid)
    if ok_lineup:
+       
    seleccionados.append({
    "fixture_id": fid, "liga": p["league"]["name"], "liga_id": p["league"]["id"],
    "temporada": p["league"]["season"], "hora_utc": p["fixture"]["date"],

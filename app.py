@@ -122,55 +122,55 @@ fecha_analisis = st.date_input("Selecciona la fecha de los partidos", datetime.n
 
 if st.button("Buscar y Analizar Partidos Confirmados") and API_KEY:
   with st.spinner("Conectando a la API y analizando alineaciones..."):
-  listos = buscar_partidos_listos(fecha_analisis)
-  if not listos:
-  st.info("No hay partidos con alineaciones confirmadas para hoy todavía.")
-  else:
-  for p in listos:
-  gf_loc, gc_loc = obtener_ultimos_5(p["local_id"], p["temporada"])
-  gf_vis, gc_vis = obtener_ultimos_5(p["vis_id"], p["temporada"])
-  h2h = obtener_h2h(p["local_id"], p["vis_id"])
+   listos = buscar_partidos_listos(fecha_analisis)
+   if not listos:
+   st.info("No hay partidos con alineaciones confirmadas para hoy todavía.")
+   else:
+   for p in listos:
+   gf_loc, gc_loc = obtener_ultimos_5(p["local_id"], p["temporada"])
+   gf_vis, gc_vis = obtener_ultimos_5(p["vis_id"], p["temporada"])
+   h2h = obtener_h2h(p["local_id"], p["vis_id"])
 
-  urg_loc, nota_loc = obtener_urgencia_tabla(p["liga_id"], p["temporada"], p["local_id"])
-  urg_vis, nota_vis = obtener_urgencia_tabla(p["liga_id"], p["temporada"], p["vis_id"])
+   urg_loc, nota_loc = obtener_urgencia_tabla(p["liga_id"], p["temporada"], p["local_id"])
+   urg_vis, nota_vis = obtener_urgencia_tabla(p["liga_id"], p["temporada"], p["vis_id"])
 
-  exp_loc = ((sum(gf_loc)/5 + sum(gc_vis)/5) / 2) * urg_loc
-  exp_vis = ((sum(gf_vis)/5 + sum(gc_loc)/5) / 2) * urg_vis
+   exp_loc = ((sum(gf_loc)/5 + sum(gc_vis)/5) / 2) * urg_loc
+   exp_vis = ((sum(gf_vis)/5 + sum(gc_loc)/5) / 2) * urg_vis
 
-  goles_esp = (exp_loc + exp_vis) * 0.75 + h2h["prom_goles"] * 0.25
-  corners_esp = max(7.5, goles_esp * 3.65)
-  tarjetas_esp = 4.3 * ((urg_loc + urg_vis)/2)
-  tarjetas_1t_esp = tarjetas_esp * 0.46
+   goles_esp = (exp_loc + exp_vis) * 0.75 + h2h["prom_goles"] * 0.25
+   corners_esp = max(7.5, goles_esp * 3.65)
+   tarjetas_esp = 4.3 * ((urg_loc + urg_vis)/2)
+   tarjetas_1t_esp = tarjetas_esp * 0.46
 
-  f_loc = exp_loc * 1.12 + h2h["v_loc"] * 0.15
-  f_vis = exp_vis * 1.00 + h2h["v_vis"] * 0.15
-  f_emp = 0.65
-  tot = f_loc + f_vis + f_emp
-  p_loc, p_emp, p_vis = (f_loc/tot)*100, (f_emp/tot)*100, (f_vis/tot)*100
+   f_loc = exp_loc * 1.12 + h2h["v_loc"] * 0.15
+   f_vis = exp_vis * 1.00 + h2h["v_vis"] * 0.15
+   f_emp = 0.65
+   tot = f_loc + f_vis + f_emp
+   p_loc, p_emp, p_vis = (f_loc/tot)*100, (f_emp/tot)*100, (f_vis/tot)*100
 
-  consistencia_o15 = (sum(1 for x, y in zip(gf_loc, gc_loc) if (x+y) >= 2) / 5) * 100
-  prob_o15 = (prob_over(goles_esp, 1.5) * 0.7) + (consistencia_o15 * 0.3)
+   consistencia_o15 = (sum(1 for x, y in zip(gf_loc, gc_loc) if (x+y) >= 2) / 5) * 100
+   prob_o15 = (prob_over(goles_esp, 1.5) * 0.7) + (consistencia_o15 * 0.3)
 
-  candidatos = [
-  ("Más de 1.5 goles", prob_o15),
-  ("Más de 8.5 córners (est.)", prob_over(corners_esp, 8.5)),
-  ("Más de 3.5 tarjetas (est.)", prob_over(tarjetas_esp, 3.5)),
-  ("Más de 1.5 tarjetas 1er tiempo (est.)", prob_over(tarjetas_1t_esp, 1.5)),
-  (f"Gana {p['local']} o Empate (1X)", p_loc + p_emp),
-  (f"Gana {p['visitante']} o Empate (X2)", p_vis + p_emp)
-  ]
-  picks_altos = [m for m in candidatos if m[1] >= UMBRAL_PROB]
-  picks_altos.sort(key=lambda x: x[1], reverse=True)
+   candidatos = [
+   ("Más de 1.5 goles", prob_o15),
+   ("Más de 8.5 córners (est.)", prob_over(corners_esp, 8.5)),
+   ("Más de 3.5 tarjetas (est.)", prob_over(tarjetas_esp, 3.5)),
+   ("Más de 1.5 tarjetas 1er tiempo (est.)", prob_over(tarjetas_1t_esp, 1.5)),
+   (f"Gana {p['local']} o Empate (1X)", p_loc + p_emp),
+   (f"Gana {p['visitante']} o Empate (X2)", p_vis + p_emp)
+   ]
+   picks_altos = [m for m in candidatos if m[1] >= UMBRAL_PROB]
+   picks_altos.sort(key=lambda x: x[1], reverse=True)
 
-with st.expander(f"{p['liga']} | {p['local']} vs {p['visitante']}", expanded=True):
-col1, col2 = st.columns(2)
-col1.write(f"Contexto Local: {nota_loc}")
-col2.write(f"Contexto Visitante: {nota_vis}")
-st.write(f"Tendencia 1X2: Local: {p_loc:.1f}% | Empate: {p_emp:.1f}% | Visitante: {p_vis:.1f}%")
+   with st.expander(f"{p['liga']} | {p['local']} vs {p['visitante']}", expanded=True):
+   col1, col2 = st.columns(2)
+   col1.write(f"Contexto Local: {nota_loc}")
+   col2.write(f"Contexto Visitante: {nota_vis}")
+   st.write(f"Tendencia 1X2: Local: {p_loc:.1f}% | Empate: {p_emp:.1f}% | Visitante: {p_vis:.1f}%")
 
-if picks_altos:
-st.success("🎯 Mercados que superan el filtro de eficacia:")
-for nom, prob in picks_altos:
-st.metric(label=nom, value=f"{prob:.1f}%")
-else:
-st.info("Ningún mercado superó el umbral estricto configurado.")
+   if picks_altos:
+   st.success("🎯 Mercados que superan el filtro de eficacia:")
+   for nom, prob in picks_altos:
+   st.metric(label=nom, value=f"{prob:.1f}%")
+   else:
+   st.info("Ningún mercado superó el umbral estricto configurado.")

@@ -163,10 +163,10 @@ if st.button("Buscar y Analizar Partidos Confirmados") and API_KEY:
      picks_altos.sort(key=lambda x: x[1], reverse=True)
 
      with st.expander(f"{p['liga']} | {p['local']} vs {p['visitante']}", expanded=True):
-     col1, col2 = st.columns(2)
-     col1.write(f"Contexto Local: {nota_loc}")
-     col2.write(f"Contexto Visitante: {nota_vis}")
-     st.write(f"Tendencia 1X2: Local: {p_loc:.1f}% | Empate: {p_emp:.1f}% | Visitante: {p_vis:.1f}%")
+      col1, col2 = st.columns(2)
+      col1.write(f"Contexto Local: {nota_loc}")
+      col2.write(f"Contexto Visitante: {nota_vis}")
+      st.write(f"Tendencia 1X2: Local: {p_loc:.1f}% | Empate: {p_emp:.1f}% | Visitante: {p_vis:.1f}%")
 
      if picks_altos:
      st.success("🎯 Mercados que superan el filtro de eficacia:")

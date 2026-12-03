@@ -52,7 +52,7 @@ def obtener_urgencia_tabla(league_id, season, team_id):
       return 1.10, f"Pos #{pos} ({pts} pts) - Presión por sumar"
     else:
        return 1.0, f"Pos #{pos} ({pts} pts) - Ritmo normal"
-        return 1.0, "No encontrado"
+       return 1.0, "No encontrado"
 
 def obtener_ultimos_5(team_id, season):
  url = f"{BASE_URL}/fixtures?team={team_id}&season={season}&status=FT&last=5"

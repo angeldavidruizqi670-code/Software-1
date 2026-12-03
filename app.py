@@ -17,7 +17,7 @@ UMBRAL_PROB = st.sidebar.slider("Umbral de Eficacia Mínima (%)", 50.0, 90.0, 72
 MAX_PARTIDOS = st.sidebar.number_input("Máximo de partidos a analizar", 1, 10, 5)
 
 if not API_KEY:
-st.warning("Por favor, ingresa tu API Key en la barra lateral para comenzar.")
+    st.warning("Por favor, ingresa tu API Key en la barra lateral para comenzar.")
 
 def headers():
 return {"x-apisports-key": API_KEY}

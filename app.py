@@ -101,7 +101,7 @@ def buscar_partidos_listos(fecha_str):
  if resp.status_code != 200: return []
  partidos = resp.json().get("response", [])
  seleccionados = []
-  for p in partidos:
+ for p in partidos:
    fid = p["fixture"]["id"]
    ok_lineup, lineups = tiene_alineacion_confirmada(fid)
    if ok_lineup:

@@ -3,9 +3,9 @@ import requests
 import math
 from datetime import datetime
 
-==========================================
+
 CONFIGURACIÓN DE LA PÁGINA
-==========================================
+
 st.set_page_config(page_title="Software de Apuestas", layout="wide")
 st.title("⚽ Motor de Análisis Estadístico de Apuestas")
 st.sidebar.header("Configuración")
@@ -116,9 +116,9 @@ seleccionados.append({
 if len(seleccionados) >= MAX_PARTIDOS: break
 return seleccionados
 
-==========================================
+
 INTERFAZ Y EJECUCIÓN
-==========================================
+
 fecha_analisis = st.date_input("Selecciona la fecha de los partidos", datetime.now()).strftime("%Y-%m-%d")
 
 if st.button("Buscar y Analizar Partidos Confirmados") and API_KEY:

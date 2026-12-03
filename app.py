@@ -65,7 +65,7 @@ def obtener_ultimos_5(team_id, season):
   ga = f["goals"]["away"] or 0
   gf.append(gh if es_local else ga)
   gc.append(ga if es_local else gh)
-   return (gf if gf else [1]*5), (gc if gc else [1]*5)
+ return (gf if gf else [1]*5), (gc if gc else [1]*5)
 
 def obtener_h2h(local_id, vis_id):
 url = f"{BASE_URL}/fixtures/headtohead?h2h={local_id}-{vis_id}&last=5"

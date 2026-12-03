@@ -32,40 +32,40 @@ def prob_over(promedio, linea):
   return max(0.0, min(1.0, 1.0 - acum_bajo)) * 100
 
 def obtener_urgencia_tabla(league_id, season, team_id):
-url = f"{BASE_URL}/standings?league={league_id}&season={season}"
-resp = requests.get(url, headers=headers(), timeout=15)
-if resp.status_code != 200: return 1.0, "Sin datos"
-data = resp.json().get("response", [])
-if not data: return 1.0, "Sin tabla"
-grupos = data[0].get("league", {}).get("standings", [])
-for grupo in grupos:
-total_equipos = len(grupo)
-for fila in grupo:
-if fila.get("team", {}).get("id") == team_id:
-pos = fila.get("rank", total_equipos // 2)
-pts = fila.get("points", 0)
-jugados = fila.get("all", {}).get("played", 1)
-prom_pts = pts / max(1, jugados)
-if pos <= 4 or pos >= max(1, total_equipos - 3):
-return 1.15, f"Pos #{pos} ({pts} pts) - Alta urgencia"
-elif prom_pts < 1.1:
-return 1.10, f"Pos #{pos} ({pts} pts) - Presión por sumar"
-else:
-return 1.0, f"Pos #{pos} ({pts} pts) - Ritmo normal"
-return 1.0, "No encontrado"
+ url = f"{BASE_URL}/standings?league={league_id}&season={season}"
+ resp = requests.get(url, headers=headers(), timeout=15)
+ if resp.status_code != 200: return 1.0, "Sin datos"
+ data = resp.json().get("response", [])
+ if not data: return 1.0, "Sin tabla"
+ grupos = data[0].get("league", {}).get("standings", [])
+ for grupo in grupos:
+ total_equipos = len(grupo)
+ for fila in grupo:
+ if fila.get("team", {}).get("id") == team_id:
+ pos = fila.get("rank", total_equipos // 2)
+ pts = fila.get("points", 0)
+ jugados = fila.get("all", {}).get("played", 1)
+ prom_pts = pts / max(1, jugados)
+ if pos <= 4 or pos >= max(1, total_equipos - 3):
+ return 1.15, f"Pos #{pos} ({pts} pts) - Alta urgencia"
+ elif prom_pts < 1.1:
+ return 1.10, f"Pos #{pos} ({pts} pts) - Presión por sumar"
+ else:
+ return 1.0, f"Pos #{pos} ({pts} pts) - Ritmo normal"
+ return 1.0, "No encontrado"
 
 def obtener_ultimos_5(team_id, season):
-url = f"{BASE_URL}/fixtures?team={team_id}&season={season}&status=FT&last=5"
-resp = requests.get(url, headers=headers(), timeout=15)
-if resp.status_code != 200: return [1]*5, [1]*5
-gf, gc = [], []
-for f in resp.json().get("response", []):
-es_local = f["teams"]["home"]["id"] == team_id
-gh = f["goals"]["home"] or 0
-ga = f["goals"]["away"] or 0
-gf.append(gh if es_local else ga)
-gc.append(ga if es_local else gh)
-return (gf if gf else [1]*5), (gc if gc else [1]*5)
+ url = f"{BASE_URL}/fixtures?team={team_id}&season={season}&status=FT&last=5"
+ resp = requests.get(url, headers=headers(), timeout=15)
+ if resp.status_code != 200: return [1]*5, [1]*5
+ gf, gc = [], []
+ for f in resp.json().get("response", []):
+ es_local = f["teams"]["home"]["id"] == team_id
+ gh = f["goals"]["home"] or 0
+ ga = f["goals"]["away"] or 0
+ gf.append(gh if es_local else ga)
+ gc.append(ga if es_local else gh)
+ return (gf if gf else [1]*5), (gc if gc else [1]*5)
 
 def obtener_h2h(local_id, vis_id):
 url = f"{BASE_URL}/fixtures/headtohead?h2h={local_id}-{vis_id}&last=5"

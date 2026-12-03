@@ -50,7 +50,7 @@ def obtener_urgencia_tabla(league_id, season, team_id):
      return 1.15, f"Pos #{pos} ({pts} pts) - Alta urgencia"
     elif prom_pts < 1.1:
       return 1.10, f"Pos #{pos} ({pts} pts) - Presión por sumar"
-      else:
+    else:
        return 1.0, f"Pos #{pos} ({pts} pts) - Ritmo normal"
         return 1.0, "No encontrado"
 

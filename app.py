@@ -87,13 +87,13 @@ def obtener_h2h(local_id, vis_id):
    return {"v_loc": v_loc, "emp": emp, "v_vis": v_vis, "prom_goles": goles_totales / len(juegos)}
 
 def tiene_alineacion_confirmada(fixture_id):
-url = f"{BASE_URL}/fixtures/lineups?fixture={fixture_id}"
-resp = requests.get(url, headers=headers(), timeout=15)
-if resp.status_code != 200: return False, []
-lineups = resp.json().get("response", [])
-if len(lineups) >= 2 and all(len(eq.get("startXI", [])) >= 10 for eq in lineups[:2]):
-return True, lineups[:2]
-return False, []
+ url = f"{BASE_URL}/fixtures/lineups?fixture={fixture_id}"
+ resp = requests.get(url, headers=headers(), timeout=15)
+ if resp.status_code != 200: return False, []
+ lineups = resp.json().get("response", [])
+ if len(lineups) >= 2 and all(len(eq.get("startXI", [])) >= 10 for eq in lineups[:2]):
+ return True, lineups[:2]
+ return False, []
 
 def buscar_partidos_listos(fecha_str):
 url = f"{BASE_URL}/fixtures?date={fecha_str}&status=NS"
